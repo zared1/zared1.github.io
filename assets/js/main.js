@@ -7,6 +7,9 @@
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => {});
   }
+  if (window.caches) {
+    caches.keys().then(ks => ks.filter(k => k.startsWith('chirpy')).forEach(k => caches.delete(k))).catch(() => {});
+  }
 
   // Mobile menu
   const menu = $('#menu-btn'), nav = $('#nav');
