@@ -1,8 +1,10 @@
 ---
 title: What Are Networks? Definition and Importance
+description: "What is a computer network? A simple definition, why networks matter, how they work and the main types, explained with clear mind maps for beginners."
 date: 2024-12-29 15:47:58 +01:00
 categories: [Networking,Networking Basics]
-tags: [Networking,Networking Basics] # TAG names should always be lowercase
+tags: [networking, networking-basics, network, beginners]
+image: https://raw.githubusercontent.com/zared1/zared1.github.io/refs/heads/main/assets/Posts_img/Networking/1/Mindmap_Cover.png
 ---
 
 ![](https://raw.githubusercontent.com/zared1/zared1.github.io/refs/heads/main/assets/Posts_img/Networking/1/Mindmap_Cover.png)

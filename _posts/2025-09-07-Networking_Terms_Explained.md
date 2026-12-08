@@ -1,8 +1,9 @@
 ---
 title: DSL, Fiber, and Internet Providers - Networking Terms Explained
+description: "DSL, fiber (FTTH), ISP and other internet access terms explained in plain language, so the jargon around internet providers finally makes sense."
 date: 2025-09-07 15:47:58 +01:00
 categories: [Networking, Networking Basics]
-tags: [Networking, Networking Basics] # TAG names should always be lowercase
+tags: [networking, networking-basics, dsl, fiber, isp]
 ---
 
 When it comes to the Internet, there’s a lot of jargon flying around DSL, FTTH, ISP… it can feel like a secret code only network engineers understand. Let’s break these down in a way that actually makes sense.

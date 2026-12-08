@@ -1,0 +1,14 @@
+# Threat watch entries shown on the home page. Newest first.
+- id: CVE-2025-40538
+  title: SolarWinds Serv-U
+  severity: CRITICAL
+  score: "9.1"
+  note: Fix — upgrade to Serv-U 15.5.4.
+- id: GLPI Fields plugin
+  title: GLPI Fields plugin ≤ 1.23.2 — RCE zero-day
+  severity: CRITICAL
+  note: Update the plugin or disable it until patched.
+- id: SUSE kernel
+  title: SUSE Linux kernel vulnerabilities
+  severity: IMPORTANT
+  note: Apply the latest SUSE kernel security updates.

@@ -1,0 +1,31 @@
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} — home">{% include logo.html id="h" %}<span>{{ site.title }}</span></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      {%- assign p = page.url %}
+      <a href="{{ '/' | relative_url }}"{% if p == '/' %} aria-current="page"{% endif %}>Home</a>
+      <a href="{{ '/categories/ctfs/' | relative_url }}"{% if p contains 'ctf' %} aria-current="page"{% endif %}>Writeups</a>
+      <a href="{{ '/#threat-watch' | relative_url }}">Threat watch</a>
+      <a href="{{ '/categories/networking/' | relative_url }}"{% if p contains 'networking' %} aria-current="page"{% endif %}>Networking</a>
+      <a href="{{ '/categories/system-administration/' | relative_url }}"{% if p contains 'system' %} aria-current="page"{% endif %}>Systems</a>
+      <a href="{{ '/archives/' | relative_url }}"{% if p == '/archives/' %} aria-current="page"{% endif %}>Archives</a>
+      <a href="{{ '/about/' | relative_url }}"{% if p == '/about/' %} aria-current="page"{% endif %}>About</a>
+    </nav>
+    <button class="search-btn" id="search-open" type="button" aria-label="Search posts">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span class="search-label">Search posts, CVEs, tools</span><kbd>Ctrl K</kbd>
+    </button>
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+<div class="search" id="search" hidden role="dialog" aria-modal="true" aria-label="Search">
+  <div class="search-box">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search-input" type="search" placeholder="Search posts, CVEs, tools…" autocomplete="off" aria-label="Search query">
+      <kbd>Esc</kbd>
+    </div>
+    <ul id="search-results" class="search-results"></ul>
+  </div>
+</div>

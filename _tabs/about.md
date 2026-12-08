@@ -1,6 +1,6 @@
 ---
-# the default layout is 'page'
-icon: fas fa-info-circle
+title: About
+description: Zakarye Ridoine — network and systems technician based in Rabat, Morocco, focused on offensive security, CTFs and penetration testing.
 order: 4
 ---
 

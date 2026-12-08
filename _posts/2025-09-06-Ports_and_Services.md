@@ -1,8 +1,9 @@
 ---
 title: Ports and Services
+description: "Network ports and services explained: TCP vs UDP, port ranges, and the well-known ports every IT and security professional should know (22, 53, 80, 443…)."
 date: 2025-09-06 13:00:58 +01:00
 categories: [Networking,Networking Basics]
-tags: [Networking,Networking Basics] # TAG names should always be lowercase
+tags: [networking, networking-basics, ports, tcp, udp, services]
 ---
 
 ## What Is a Port?

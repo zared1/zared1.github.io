@@ -1,8 +1,11 @@
 ---
 title: Subnet Mask
+description: "Subnet masks explained step by step: network vs host bits, CIDR notation, common masks like 255.255.255.0 and how subnetting divides a network."
 date: 2025-01-06 15:47:58 +01:00
 categories: [Networking,Networking Basics]
-tags: [Networking,Networking Basics] # TAG names should always be lowercase
+tags: [networking, networking-basics, subnetting, cidr, ipv4]
+permalink: /posts/Subnet_Mask_Basics/
+image: https://raw.githubusercontent.com/zared1/zared1.github.io/refs/heads/main/assets/Posts_img/Networking/9/Subnet%20Mask%20What%20Is%20It%20and%20How%20Is%20It%20Used.png
 ---
 
 ![Mindmap Cover](https://raw.githubusercontent.com/zared1/zared1.github.io/refs/heads/main/assets/Posts_img/Networking/9/Subnet%20Mask%20What%20Is%20It%20and%20How%20Is%20It%20Used.png)  

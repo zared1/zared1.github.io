@@ -1,0 +1,9 @@
+---
+layout: null
+sitemap: false
+---
+User-agent: *
+Allow: /
+Disallow: /search.json
+
+Sitemap: {{ '/sitemap.xml' | absolute_url }}

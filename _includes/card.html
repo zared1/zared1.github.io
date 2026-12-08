@@ -1,0 +1,8 @@
+{%- assign c = include.post -%}
+{%- if c.categories contains 'System Administration' %}{% assign kind = 'systems' %}{% else %}{% assign kind = 'net' %}{% endif -%}
+<a class="card card-{{ kind }}" href="{{ c.url | relative_url }}">
+  <span class="kicker mono">{{ c.categories | last }}</span>
+  <h3>{{ c.title }}</h3>
+  <p>{{ c.description | truncate: 120 }}</p>
+  <span class="meta mono"><time datetime="{{ c.date | date_to_xmlschema }}">{{ c.date | date: '%b %d, %Y' }}</time> · {% include read-time.html content=c.content %}</span>
+</a>

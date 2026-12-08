@@ -1,110 +1,84 @@
 ---
-layout: page
-refactor: true
+layout: default
 ---
-
-{% include lang.html %}
-
-{% assign pinned = site.posts | where: 'pin', 'true' %}
-{% assign default = site.posts | where_exp: 'item', 'item.pin != true and item.hidden != true' %}
-
-{% assign posts = '' | split: '' %}
-
-<!-- Get pinned posts -->
-
-{% assign offset = paginator.page | minus: 1 | times: paginator.per_page %}
-{% assign pinned_num = pinned.size | minus: offset %}
-
-{% if pinned_num > 0 %}
-  {% for i in (offset..pinned.size) limit: pinned_num %}
-    {% assign posts = posts | push: pinned[i] %}
-  {% endfor %}
-{% else %}
-  {% assign pinned_num = 0 %}
-{% endif %}
-
-<!-- Get default posts -->
-
-{% assign default_beg = offset | minus: pinned.size %}
-
-{% if default_beg < 0 %}
-  {% assign default_beg = 0 %}
-{% endif %}
-
-{% assign default_num = paginator.posts | size | minus: pinned_num %}
-{% assign default_end = default_beg | plus: default_num | minus: 1 %}
-
-{% if default_num > 0 %}
-  {% for i in (default_beg..default_end) %}
-    {% assign posts = posts | push: default[i] %}
-  {% endfor %}
-{% endif %}
-
-<div id="post-list">
-  {% for post in posts %}
-    <a href="{{ post.url | relative_url }}" class="card-wrapper">
-      <div class="card post-preview flex-md-row-reverse">
-        {% if post.image %}
-          {% if post.image.lqip %}
-            {% capture lqip %}lqip="{{ post.image.lqip }}"{% endcapture %}
-          {% endif %}
-
-          {% assign src = post.image.path | default: post.image %}
-          {% unless src contains '//' %}
-            {% assign src = post.img_path | append: '/' | append: src | replace: '//', '/' %}
-          {% endunless %}
-
-          {% assign alt = post.image.alt | default: 'Preview Image' %}
-
-          <img src="{{ src }}" w="15" h="8" alt="{{ alt }}" {{ lqip }}>
-        {% endif %}
-
-        <div class="card-body d-flex flex-column">
-          <h1 class="card-title my-2 mt-md-0">
-            {{ post.title }}
-          </h1>
-
-          <div class="card-text post-content mt-0 mb-2">
-            <p>
-              {% include no-linenos.html content=post.content %}
-              {{ content | markdownify | strip_html | truncate: 200 | escape }}
-            </p>
-          </div>
-
-          <div class="post-meta flex-grow-1 d-flex align-items-end">
-            <div class="me-auto">
-              <!-- posted date -->
-              <i class="far fa-calendar fa-fw me-1"></i>
-              {% include datetime.html date=post.date lang=lang %}
-
-              <!-- categories -->
-              {% if post.categories.size > 0 %}
-                <i class="far fa-folder-open fa-fw me-1"></i>
-                <span class="categories">
-                  {% for category in post.categories %}
-                    {{ category }}
-                    {%- unless forloop.last -%},{%- endunless -%}
-                  {% endfor %}
-                </span>
-              {% endif %}
-            </div>
-
-            {% if post.pin %}
-              <div class="pin ms-1">
-                <i class="fas fa-thumbtack fa-fw"></i>
-                <span>{{ site.data.locales[lang].post.pin_prompt }}</span>
-              </div>
-            {% endif %}
-          </div>
-          <!-- .post-meta -->
-        </div>
-        <!-- .card-body -->
+{%- assign ctfs = site.posts | where_exp: "p", "p.categories contains 'CTFs'" -%}
+{%- assign nets = site.posts | where_exp: "p", "p.categories contains 'Networking'" -%}
+{%- assign sys = site.posts | where_exp: "p", "p.categories contains 'System Administration'" -%}
+{%- assign notes = site.posts | where_exp: "p", "p.categories contains 'Networking' or p.categories contains 'System Administration'" -%}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <span class="pill mono"><span class="dot dot-accent"></span>~/security-log · hunting flags</span>
+      <h1>Offensive security, explained <em>step by step.</em></h1>
+      <p class="lead">CTF writeups, vulnerability notes and network deep-dives. Focused on networks, systems, and offensive security.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="{{ ctfs.first.url | relative_url }}">Read the latest writeup</a>
+        <a class="btn" href="#writeups">Browse by technique</a>
       </div>
-    </a>
-  {% endfor %}
-</div>
-<!-- #post-list -->
+      <figure class="quote">
+        <blockquote>“{{ site.data.quotes.home.text }}”</blockquote>
+        <figcaption>— {{ site.data.quotes.home.by }}, <cite>{{ site.data.quotes.home.source }}</cite></figcaption>
+      </figure>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="frame"></div>
+      <img src="{{ '/assets/img/hero-street.jpg' | relative_url }}" alt="" width="560" height="420" fetchpriority="high">
+      <div class="term mono">
+        <div class="term-bar"><i></i><i></i><i></i><span>zared1@kali</span></div>
+        <p><b>$</b> whoami</p><p class="out">network &amp; systems technician</p>
+        <p><b>$</b> cat focus.txt</p><p class="out">networks · systems · offensive security</p>
+        <p><b>$</b> <span class="caret"></span></p>
+      </div>
+    </div>
+  </div>
+  <div class="watermark" aria-hidden="true">{% include logo.html id="w" %}</div>
+</section>
 
-{% if paginator.total_pages > 1 %}
-  {% include post-paginator.html %}
-{% endif %}
+<section class="wrap tiles" aria-label="Topics">
+  <a class="tile t-ctf" href="{{ '/categories/ctfs/' | relative_url }}"><span class="mono">01</span><strong>CTF writeups</strong><small>{{ ctfs.size }} posts · TryHackMe, PicoCTF</small></a>
+  <a class="tile t-threat" href="#threat-watch"><span class="mono">02</span><strong>Threat watch</strong><small>{{ site.data.threats.size }} active alerts</small></a>
+  <a class="tile t-net" href="{{ '/categories/networking/' | relative_url }}"><span class="mono">03</span><strong>Networking</strong><small>{{ nets.size }} posts · OSI to STP</small></a>
+  <a class="tile t-sys" href="{{ '/categories/system-administration/' | relative_url }}"><span class="mono">04</span><strong>Systems</strong><small>{{ sys.size }} posts · Linux, PowerShell</small></a>
+</section>
+
+<div class="wrap layout">
+  <div class="primary">
+    <section id="writeups" aria-labelledby="wr-title">
+      <div class="section-head"><h2 id="wr-title"><span class="num mono">01</span>CTF writeups</h2><a class="more" href="{{ '/categories/ctfs/' | relative_url }}">All writeups →</a></div>
+      <div class="filters" role="toolbar" aria-label="Filter writeups">
+        {%- assign chips = "All,TryHackMe,PicoCTF,Easy,Medium,Web,Linux,Crypto" | split: "," %}
+        {%- for c in chips %}<button type="button" class="chip{% if forloop.first %} is-on{% endif %}" data-chip="{{ c | downcase }}">{{ c }}</button>{% endfor %}
+      </div>
+      <ul class="rows" id="rows">
+        {%- for p in ctfs %}{% include writeup-row.html post=p %}{% endfor %}
+      </ul>
+    </section>
+
+    <section aria-labelledby="ns-title">
+      <div class="section-head"><h2 id="ns-title"><span class="num mono">02</span>Networking &amp; systems</h2><a class="more" href="{{ '/archives/' | relative_url }}">All {{ notes.size }} notes →</a></div>
+      <div class="cards">
+        {%- for p in notes limit: 10 %}{% include card.html post=p %}{% endfor %}
+      </div>
+    </section>
+  </div>
+
+  <aside class="aside">
+    {% include threat-watch.html %}
+    <section class="panel" aria-labelledby="atk-title">
+      <h2 id="atk-title" class="panel-title">Browse by ATT&amp;CK tactic</h2>
+      <ul class="tactics">
+        {%- for t in site.data.tactics %}
+        {%- assign n = site.tags[t.slug] | size %}
+        <li><a href="{{ '/tags/' | append: t.slug | append: '/' | relative_url }}"><span>{{ t.name }}</span><span class="mono muted">{{ n }}</span></a></li>
+        {%- endfor %}
+      </ul>
+    </section>
+    <section class="panel">
+      <figure class="quote quote-sm">
+        <blockquote>“{{ site.data.quotes.aside.text }}”</blockquote>
+        <figcaption>— {{ site.data.quotes.aside.by }}, <cite>{{ site.data.quotes.aside.source }}</cite></figcaption>
+      </figure>
+      {% include social.html %}
+    </section>
+  </aside>
+</div>

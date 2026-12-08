@@ -1,8 +1,10 @@
 ---
 title: The Concept of Encapsulation in Networking
+description: "How data encapsulation works in networking: headers added layer by layer, PDUs (segment, packet, frame, bits) and de-encapsulation on the receiving side."
 date: 2025-01-13 15:47:58 +01:00
 categories: [Networking,Networking Models]
-tags: [Networking,Networking Models] # TAG names should always be lowercase
+tags: [networking, networking-models, encapsulation, osi-model, pdu]
+image: https://raw.githubusercontent.com/zared1/zared1.github.io/refs/heads/main/assets/Posts_img/Networking/12/The%20Concept%20of%20Encapsulation%20in%20Networking.png
 ---
 
 ![Mindmap Cover](https://raw.githubusercontent.com/zared1/zared1.github.io/refs/heads/main/assets/Posts_img/Networking/12/The%20Concept%20of%20Encapsulation%20in%20Networking.png)  

@@ -1,8 +1,9 @@
 ---
 title: Basic Router and Switch Configuration - Step by Step
+description: "Step-by-step Cisco router and switch basic configuration: hostname, passwords, banners, interfaces, IP addressing, SSH access and saving the config."
 date: 2025-09-07 18:47:58 +01:00
 categories: [Networking, Networking Basics]
-tags: [Networking, Networking Basics] # TAG names should always be lowercase
+tags: [networking, networking-basics, cisco, router, switch, configuration]
 ---
 
 Getting a router or a switch up and running might seem intimidating at first, but once you know the commands and their purpose, it’s pretty straightforward. Let’s go through a **detailed basic configuration**, explaining each step clearly.

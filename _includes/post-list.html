@@ -1,0 +1,5 @@
+<ul class="list">
+  {%- for p in include.posts %}
+  <li><time class="mono muted" datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: '%Y-%m-%d' }}</time><a href="{{ p.url | relative_url }}">{{ p.title }}</a><span class="mono muted list-cat">{{ p.categories | last }}</span></li>
+  {%- endfor %}
+</ul>

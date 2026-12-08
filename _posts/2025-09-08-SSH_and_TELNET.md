@@ -1,8 +1,9 @@
 ---
 title: SSH and Telnet - Remote Access Protocols
+description: "SSH vs Telnet for remote access: how each protocol works, why Telnet is insecure, and how to configure SSH on Cisco routers and switches."
 date: 2025-09-08 11:30:58 +01:00
 categories: [Networking,Networking Protocols]
-tags: [Networking,Networking Protocols] # TAG names should always be lowercase
+tags: [networking, networking-protocols, ssh, telnet, remote-access, cisco]
 ---
 
 Managing network devices often requires **remote access**. Instead of physically plugging into the console port of a router or switch, administrators can connect remotely using **Telnet** or **SSH (Secure Shell)**. Both provide a **command-line interface (CLI)** over a network, but their security and usage differ greatly.

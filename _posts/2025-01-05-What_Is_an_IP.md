@@ -1,8 +1,10 @@
 ---
 title: What Is an IP Address? Basics Explained
+description: "IP addresses explained: what they are, IPv4 format, public vs private, static vs dynamic, and how devices are found on a network and the internet."
 date: 2025-01-05 15:47:58 +01:00
 categories: [Networking,Networking Basics]
-tags: [Networking,Networking Basics] # TAG names should always be lowercase
+tags: [networking, networking-basics, ip-address, ipv4]
+image: https://raw.githubusercontent.com/zared1/zared1.github.io/refs/heads/main/assets/Posts_img/Networking/8/What%20Is%20an%20IP%20Address%20Basics%20Explained.png
 ---
 
 ![](https://raw.githubusercontent.com/zared1/zared1.github.io/refs/heads/main/assets/Posts_img/Networking/8/What%20Is%20an%20IP%20Address%20Basics%20Explained.png)  

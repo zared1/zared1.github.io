@@ -1,8 +1,16 @@
 ---
 title: PicoCTF - More Cookies
+description: "PicoCTF More Cookies writeup: understand AES-CBC and perform a CBC bit-flipping attack on an encrypted session cookie to become admin, with a full Python exploit."
 date: 2025-11-14 18:30:58 +01:00
 categories: [Cybersecurity,CTFs]
-tags: [Cybersecurity,CTFs] # TAG names should always be lowercase
+tags: [cybersecurity, ctfs, picoctf, ctf, writeup, web, crypto, cookies, aes-cbc, bit-flipping, initial-access, credential-access]
+platform: PicoCTF
+difficulty: Medium
+topics: [web, crypto]
+attack:
+  - { id: T1606.001, name: "Forge Web Credentials: Web Cookies" }
+  - { id: T1539, name: "Steal Web Session Cookie" }
+image: https://raw.githubusercontent.com/zared1/zared1.github.io/refs/heads/main/assets/Posts_img/CTFs/2/1.png
 ---
 
 ![](https://raw.githubusercontent.com/zared1/zared1.github.io/refs/heads/main/assets/Posts_img/CTFs/2/1.png)  
