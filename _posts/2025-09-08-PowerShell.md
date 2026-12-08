@@ -1,8 +1,9 @@
 ---
 title: PowerShell
+description: "PowerShell for system administrators: cmdlets, the pipeline, objects, help, file system and process management — a practical Windows reference."
 date: 2025-09-08 14:30:58 +01:00
 categories: [System Administration, Windows]
-tags: [System Administration, Windows] # TAG names should always be lowercase
+tags: [system-administration, windows, powershell, cheat-sheet]
 ---
 
 PowerShell is a windows command-line shell designed especially for system administrators.  It was built on top of the .NET Framework common language runtime (CLR) and the .NET Framework. So,  it accepts and returns .NET Framework objects.

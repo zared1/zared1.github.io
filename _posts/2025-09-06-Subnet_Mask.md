@@ -1,8 +1,9 @@
 ---
 title: Subnet Mask
+description: "Subnet masks made simple: the network and host portions of an IP address, CIDR, calculating hosts per subnet and practical subnetting examples."
 date: 2025-09-06 11:47:58 +01:00
 categories: [Networking,Networking Basics]
-tags: [Networking,Networking Basics] # TAG names should always be lowercase
+tags: [networking, networking-basics, subnetting, cidr, ipv4]
 ---
 
 ## What Is a Subnet Mask?

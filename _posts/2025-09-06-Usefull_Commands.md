@@ -1,8 +1,9 @@
 ---
 title: Usefull Commands
+description: "Linux command cheat sheet for sysadmins and pentesters: files, permissions, hardware, network, users, archives, packages, SSH, processes and disk usage."
 date: 2025-09-06 15:47:58 +01:00
 categories: [System Administration, Linux]
-tags: [System Administration, Linux] # TAG names should always be lowercase
+tags: [system-administration, linux, cheat-sheet, commands]
 ---
 
 ## System

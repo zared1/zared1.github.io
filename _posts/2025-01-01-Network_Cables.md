@@ -1,8 +1,10 @@
 ---
 title: Network Cables
+description: "Network cable types explained: twisted pair (Cat5e, Cat6, Cat6a), coaxial and fiber optic, connectors, speeds and when to use each one."
 date: 2025-01-01 15:47:58 +01:00
 categories: [Networking,Networking Basics]
-tags: [Networking,Networking Basics] # TAG names should always be lowercase
+tags: [networking, networking-basics, ethernet, cabling, fiber]
+image: https://raw.githubusercontent.com/zared1/zared1.github.io/refs/heads/main/assets/Posts_img/Networking/4/Network_cables.jpg
 ---
 
 ![](https://raw.githubusercontent.com/zared1/zared1.github.io/refs/heads/main/assets/Posts_img/Networking/4/Network_cables.jpg)  

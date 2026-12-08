@@ -1,8 +1,10 @@
 ---
 title: ARP Protocol - What Is It and How Does It Work?
+description: "How the ARP protocol maps IP addresses to MAC addresses on a LAN: ARP request and reply, the ARP cache, and security risks like ARP spoofing."
 date: 2025-01-26 15:47:58 +01:00
 categories: [Networking,Networking Protocols]
-tags: [Networking,Networking Protocols] # TAG names should always be lowercase
+tags: [networking, networking-protocols, arp, layer-2, arp-spoofing]
+image: https://raw.githubusercontent.com/zared1/zared1.github.io/refs/heads/main/assets/Posts_img/Networking/14/ARP%20Protocol.png
 ---
 
 ![Mindmap Cover](https://raw.githubusercontent.com/zared1/zared1.github.io/refs/heads/main/assets/Posts_img/Networking/14/ARP%20Protocol.png)  

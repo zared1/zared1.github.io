@@ -1,0 +1,14 @@
+{%- assign w = include.post -%}
+<li class="row" data-filter="{{ w.platform | downcase }} {{ w.difficulty | downcase }} {{ w.topics | join: ' ' | downcase }}">
+  <a href="{{ w.url | relative_url }}">
+    <h3>{{ w.title }}</h3>
+    <p>{{ w.description }}</p>
+    <div class="meta mono">
+      <span class="plat">{{ w.platform }}</span>
+      {%- if w.difficulty %}<span class="diff diff-{{ w.difficulty | downcase }}">{{ w.difficulty }}</span>{% endif %}
+      <time datetime="{{ w.date | date_to_xmlschema }}">{{ w.date | date: '%b %d, %Y' }}</time>
+      {%- for c in w.cves %}<span class="tag tag-cve">{{ c }}</span>{% endfor %}
+      {%- for a in w.attack limit: 2 %}<span class="tag">{{ a.id }}</span>{% endfor %}
+    </div>
+  </a>
+</li>

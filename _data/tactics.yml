@@ -1,0 +1,5 @@
+- { name: Reconnaissance, slug: reconnaissance }
+- { name: Initial Access, slug: initial-access }
+- { name: Credential Access, slug: credential-access }
+- { name: Privilege Escalation, slug: privilege-escalation }
+- { name: Lateral Movement, slug: lateral-movement }

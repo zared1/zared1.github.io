@@ -1,8 +1,19 @@
 ---
 title: TryHackMe - Opacity
+description: "TryHackMe Opacity walkthrough: bypass a file upload filter for a reverse shell, crack a KeePass database with John, then hijack a root backup script to get root."
 date: 2025-10-21 11:30:58 +01:00
 categories: [Cybersecurity,CTFs]
-tags: [Cybersecurity,CTFs] # TAG names should always be lowercase
+tags: [cybersecurity, ctfs, tryhackme, ctf, writeup, linux, web, file-upload, keepass, reconnaissance, initial-access, credential-access, privilege-escalation, lateral-movement]
+platform: TryHackMe
+difficulty: Easy
+topics: [web, linux]
+attack:
+  - { id: T1190, name: "Exploit Public-Facing Application" }
+  - { id: T1505.003, name: "Web Shell" }
+  - { id: T1555.005, name: "Password Managers" }
+  - { id: T1110.002, name: "Password Cracking" }
+  - { id: T1574, name: "Hijack Execution Flow" }
+image: https://raw.githubusercontent.com/zared1/zared1.github.io/refs/heads/main/assets/Posts_img/CTFs/thm-opacity-homepage.png
 ---
 
 > - Opacity is an easy machine that can help you in the penetration testing learning process.

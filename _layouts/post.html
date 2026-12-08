@@ -1,141 +1,88 @@
 ---
-layout: page
-refactor: true
-panel_includes:
-  - toc
-tail_includes:
-  - related-posts
-  - post-nav
-  - comments
+layout: default
 ---
+{%- assign is_ctf = false -%}{%- if page.categories contains 'CTFs' %}{% assign is_ctf = true %}{% endif -%}
+{%- assign section = page.categories | last | default: 'posts' -%}
+<article class="wrap post" itemscope itemtype="https://schema.org/BlogPosting">
+  <header class="post-head">
+    <nav class="crumbs mono" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">home</a><span>/</span><a href="{{ '/categories/' | append: section | slugify | append: '/' | relative_url }}">{{ section | downcase }}</a><span>/</span><span aria-current="page">{{ page.slug | downcase }}</span></nav>
+    <h1 itemprop="headline">{{ page.title }}</h1>
+    {%- if page.description %}<p class="lead" itemprop="description">{{ page.description }}</p>{% endif %}
+    <div class="meta mono">
+      {%- if page.platform %}<span class="plat">{{ page.platform }}</span>{% endif %}
+      {%- if page.difficulty %}<span class="diff diff-{{ page.difficulty | downcase }}">{{ page.difficulty }}</span>{% endif %}
+      <span>by <span itemprop="author">{{ site.social.name }}</span></span>
+      <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: '%b %d, %Y' }}</time>
+      {%- if page.last_modified_at %}<span>updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}" itemprop="dateModified">{{ page.last_modified_at | date: '%b %d, %Y' }}</time></span>{% endif %}
+      <span>{% include read-time.html content=content %}</span>
+    </div>
+    {%- if is_ctf %}
+    <figure class="quote quote-sm"><blockquote>“{{ site.data.quotes.post.text }}”</blockquote><figcaption>— {{ site.data.quotes.post.by }}, <cite>{{ site.data.quotes.post.source }}</cite></figcaption></figure>
+    {%- endif %}
+  </header>
 
-{% include lang.html %}
+  <div class="post-grid">
+    <aside class="post-side">
+      <nav class="toc" aria-label="Table of contents">
+        <p class="side-title mono">{% if is_ctf %}Attack path{% else %}On this page{% endif %}</p>
+        <ol id="toc"></ol>
+      </nav>
+      {%- for c in page.cves %}
+      <div class="side-card cve">
+        <p class="side-title mono">Vulnerability</p>
+        <p class="cve-id mono"><a href="https://nvd.nist.gov/vuln/detail/{{ c }}" target="_blank" rel="noopener">{{ c }}</a></p>
+        {%- if page.cve_note %}<p class="small muted">{{ page.cve_note }}</p>{% endif %}
+      </div>
+      {%- endfor %}
+      {%- if page.attack %}
+      <div class="side-card">
+        <p class="side-title mono">MITRE ATT&amp;CK</p>
+        <ul class="attack">
+          {%- for a in page.attack %}
+          {%- assign tid = a.id | replace: '.', '/' %}
+          <li><a href="https://attack.mitre.org/techniques/{{ tid }}/" target="_blank" rel="noopener"><span class="mono">{{ a.id }}</span> {{ a.name }}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endif %}
+    </aside>
 
-<h1 data-toc-skip>{{ page.title }}</h1>
+    <div class="post-body">
+      <div class="prose" id="prose" itemprop="articleBody">
+        {%- assign alt_attr = 'alt="' | append: page.title | escape | append: '"' -%}
+        {{ content | replace: '<img src=', '<img loading="lazy" decoding="async" src=' | replace: 'alt=""', alt_attr }}
+      </div>
 
-<div class="post-meta text-muted">
-  <!-- published date -->
-  <span>
-    {{ site.data.locales[lang].post.posted }} {% include datetime.html
-    date=page.date tooltip=true lang=lang %}
-  </span>
+      <div class="post-foot">
+        {%- if page.tags.size > 0 %}
+        <div class="post-tags">{% for t in page.tags %}<a class="tag" href="{{ '/tags/' | append: t | slugify | append: '/' | relative_url }}">#{{ t }}</a>{% endfor %}</div>
+        {%- endif %}
+        {%- assign share = page.url | absolute_url | url_encode %}
+        <div class="share">
+          <span class="mono muted">Share</span>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ share }}" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://twitter.com/intent/tweet?url={{ share }}&amp;text={{ page.title | url_encode }}" target="_blank" rel="noopener">X</a>
+          <a href="https://www.reddit.com/submit?url={{ share }}&amp;title={{ page.title | url_encode }}" target="_blank" rel="noopener">Reddit</a>
+          <button type="button" class="copy-link" data-url="{{ page.url | absolute_url }}">Copy link</button>
+        </div>
+      </div>
 
-  <!-- lastmod date -->
-  {% if page.last_modified_at and page.last_modified_at != page.date %}
-  <span>
-    {{ site.data.locales[lang].post.updated }} {% include datetime.html
-    date=page.last_modified_at tooltip=true lang=lang %}
-  </span>
-  {% endif %} {% if page.image %} {% capture src %}src="{{ page.image.path |
-  default: page.image }}"{% endcapture %} {% capture class
-  %}class="preview-img{% if page.image.no_bg %}{{ ' no-bg' }}{% endif %}"{%
-  endcapture %} {% capture alt %}alt="{{ page.image.alt | default: "Preview
-  Image" }}"{% endcapture %} {% capture lqip %} {% if page.image.lqip %}
-  lqip="{{ page.image.lqip }}" {% endif %} {% endcapture %}
+      <nav class="pager" aria-label="More posts">
+        {%- if page.previous %}<a class="prev" href="{{ page.previous.url | relative_url }}"><span class="mono muted">← Older</span>{{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+        {%- if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><span class="mono muted">Newer →</span>{{ page.next.title }}</a>{% endif %}
+      </nav>
 
-  <div class="mt-3 mb-3">
-    <img {{ src }} {{ class }} {{ alt }} w="1200" h="630" {{ lqip | strip }} />
-    {%- if page.image.alt -%}
-    <figcaption class="text-center pt-2 pb-2">{{ page.image.alt }}</figcaption>
-    {%- endif -%}
-  </div>
-  {% endif %}
-
-  <div class="d-flex justify-content-between">
-    <!-- author(s) -->
-    <span>
-      {% if page.author %} {% assign authors = page.author %} {% elsif
-      page.authors %} {% assign authors = page.authors %} {% endif %} {{
-      site.data.locales[lang].post.written_by }}
-
-      <em>
-        {% if authors %} {% for author in authors %}
-        <a href="{{ site.data.authors[author].url }}"
-          >{{ site.data.authors[author].name }}</a
-        >
-        {% unless forloop.last %}</em
-      >,
-      <em
-        >{% endunless %} {% endfor %} {% else %}
-        <a href="{{ site.social.links[0] }}">{{ site.social.name }}</a>
-        {% endif %}
-      </em>
-    </span>
-
-    <div>
-      <!-- page views -->
-      {% if site.google_analytics.pv.proxy_endpoint or
-      site.google_analytics.pv.cache_path %}
-      <span>
-        <em id="pv" class="pageviews">
-          <i class="fas fa-spinner fa-spin fa-fw"></i>
-        </em>
-        {{ site.data.locales[lang].post.pageview_measure }}
-      </span>
-      {% endif %}
-
-      <!-- read time -->
-      {% include read-time.html content=content prompt=true lang=lang %}
+      {%- assign related = site.categories[section] | where_exp: "r", "r.url != page.url" %}
+      {%- if related.size > 0 %}
+      <section class="related" aria-labelledby="rel-title">
+        <h2 id="rel-title" class="panel-title">Keep reading</h2>
+        <div class="cards cards-3">
+          {%- for r in related limit: 3 %}
+          <a class="card" href="{{ r.url | relative_url }}"><span class="kicker mono">{{ r.categories | last }}</span><h3>{{ r.title }}</h3><span class="meta mono">{{ r.date | date: '%b %d, %Y' }}</span></a>
+          {%- endfor %}
+        </div>
+      </section>
+      {%- endif %}
     </div>
   </div>
-  <!-- .d-flex -->
-</div>
-<!-- .post-meta -->
-
-<div class="post-content">{{ content }}</div>
-
-<div class="post-tail-wrapper text-muted">
-  <!-- categories -->
-  {% if page.categories.size > 0 %}
-  <div class="post-meta mb-3">
-    <i class="far fa-folder-open fa-fw me-1"></i>
-    {% for category in page.categories %}
-    <a
-      href="{{ site.baseurl }}/categories/{{ category | slugify | url_encode }}/"
-      >{{ category }}</a
-    >
-    {%- unless forloop.last -%}, {%- endunless -%} {% endfor %}
-  </div>
-  {% endif %}
-
-  <!-- tags -->
-  {% if page.tags.size > 0 %}
-  <div class="post-tags">
-    <i class="fa fa-tags fa-fw me-1"></i>
-    {% for tag in page.tags %}
-    <a
-      href="{{ site.baseurl }}/tags/{{ tag | slugify | url_encode }}/"
-      class="post-tag no-text-decoration"
-    >
-      {{- tag -}}
-    </a>
-    {% endfor %}
-  </div>
-  {% endif %}
-
-  <div
-    class="post-tail-bottom d-flex justify-content-between align-items-center mt-3 pt-5 pb-2"
-  >
-    <div class="license-wrapper">
-      {% if site.data.locales[lang].copyright.license.template %} {% capture
-      _replacement %}
-      <a href="{{ site.data.locales[lang].copyright.license.link }}">
-        {{ site.data.locales[lang].copyright.license.name }}
-      </a>
-      {% endcapture %} {{ site.data.locales[lang].copyright.license.template |
-      replace: ':LICENSE_NAME', _replacement }} {% endif %}
-    </div>
-
-    {% include post-sharing.html lang=lang %}
-  </div>
-  <!-- .post-tail-bottom -->
-</div>
-<!-- div.post-tail-wrapper -->
-<!-- <script
-  src="https://utteranc.es/client.js"
-  repo="JW01987/JW01987.github.io"
-  issue-term="pathname"
-  theme="github-light"
-  crossorigin="anonymous"
-  async
-></script> -->
+</article>

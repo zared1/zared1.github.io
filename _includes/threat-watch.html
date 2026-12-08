@@ -1,0 +1,13 @@
+<section class="panel" id="threat-watch" aria-labelledby="tw-title">
+  <h2 id="tw-title" class="panel-title"><span class="dot"></span>Threat watch</h2>
+  <ul class="threats">
+    {%- for t in site.data.threats %}
+    <li>
+      <div class="threat-head"><span class="mono id">{{ t.id }}</span><span class="badge badge-{{ t.severity | downcase }}">{{ t.severity }}{% if t.score %} {{ t.score }}{% endif %}</span></div>
+      <p class="threat-title">{{ t.title }}</p>
+      <p class="muted small">{{ t.note }}</p>
+    </li>
+    {%- endfor %}
+  </ul>
+  <a class="more" href="https://www.linkedin.com/in/{{ site.linkedin.username }}/recent-activity/all/" target="_blank" rel="noopener">Follow the alerts on LinkedIn →</a>
+</section>

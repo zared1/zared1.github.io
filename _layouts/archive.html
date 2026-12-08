@@ -1,0 +1,11 @@
+---
+layout: default
+---
+<section class="wrap page-wrap">
+  <header class="page-head">
+    <p class="crumbs mono"><a href="{{ '/' | relative_url }}">home</a><span>/</span><a href="{% if page.type == 'tag' %}{{ '/tags/' | relative_url }}{% else %}{{ '/categories/' | relative_url }}{% endif %}">{{ page.type }}s</a><span>/</span><span>{{ page.title | slugify }}</span></p>
+    <h1>{% if page.type == 'tag' %}#{% endif %}{{ page.title }}</h1>
+    <p class="lead">{{ page.posts.size }} post{% if page.posts.size != 1 %}s{% endif %} by {{ site.social.name }} on {{ page.title }}.</p>
+  </header>
+  {% include post-list.html posts=page.posts %}
+</section>

@@ -1,8 +1,10 @@
 ---
 title: Difference Between Hub and Switch
+description: "Hub vs switch: how each device forwards traffic, collision domains, MAC tables and why switches replaced hubs in modern networks."
 date: 2025-01-02 15:47:58 +01:00
 categories: [Networking,Networking Basics]
-tags: [Networking,Networking Basics] # TAG names should always be lowercase
+tags: [networking, networking-basics, switch, hub, layer-2]
+image: https://raw.githubusercontent.com/zared1/zared1.github.io/refs/heads/main/assets/Posts_img/Networking/5/Difference%20Between%20Hub%20and%20Switch.png
 ---
 
 ![](https://raw.githubusercontent.com/zared1/zared1.github.io/refs/heads/main/assets/Posts_img/Networking/5/Difference%20Between%20Hub%20and%20Switch.png)  

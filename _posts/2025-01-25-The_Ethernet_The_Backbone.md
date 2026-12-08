@@ -1,8 +1,10 @@
 ---
 title: The Ethernet - The Backbone of Wired Networking
+description: "Ethernet explained: frame structure, MAC addressing, speeds and standards, and why Ethernet is the backbone of wired local networks."
 date: 2025-01-25 15:47:58 +01:00
 categories: [Networking,Networking Protocols]
-tags: [Networking,Networking Protocols] # TAG names should always be lowercase
+tags: [networking, networking-protocols, ethernet, layer-2, mac-address]
+image: https://raw.githubusercontent.com/zared1/zared1.github.io/refs/heads/main/assets/Posts_img/Networking/13/The%20Ethernet.png
 ---
 
 ![Mindmap Cover](https://raw.githubusercontent.com/zared1/zared1.github.io/refs/heads/main/assets/Posts_img/Networking/13/The%20Ethernet.png)  

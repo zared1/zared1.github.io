@@ -1,8 +1,20 @@
 ---
 title: TryHackMe - TomGhost
+description: "TryHackMe TomGhost walkthrough: exploit Ghostcat (CVE-2020-1938) in Apache Tomcat AJP, crack a PGP key with gpg2john, and escalate to root with sudo zip (GTFOBins)."
 date: 2025-11-11 18:30:58 +01:00
 categories: [Cybersecurity,CTFs]
-tags: [Cybersecurity,CTFs] # TAG names should always be lowercase
+tags: [cybersecurity, ctfs, tryhackme, ctf, writeup, linux, ghostcat, tomcat, gpg, gtfobins, reconnaissance, initial-access, credential-access, privilege-escalation, lateral-movement]
+platform: TryHackMe
+difficulty: Easy
+topics: [web, linux]
+cves: [CVE-2020-1938]
+cve_note: "Ghostcat \u2014 Apache Tomcat AJP file read/inclusion. CVSS 9.8."
+attack:
+  - { id: T1190, name: "Exploit Public-Facing Application" }
+  - { id: T1078, name: "Valid Accounts" }
+  - { id: T1552.001, name: "Credentials In Files" }
+  - { id: T1110.002, name: "Password Cracking" }
+  - { id: T1548.003, name: "Sudo and Sudo Caching" }
 ---
 ***
 

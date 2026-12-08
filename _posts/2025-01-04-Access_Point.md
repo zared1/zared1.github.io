@@ -1,8 +1,10 @@
 ---
 title: Access Points
+description: "What a wireless access point is, how it differs from a router, and how APs extend Wi-Fi coverage in homes and enterprise networks."
 date: 2025-01-04 15:47:58 +01:00
 categories: [Networking,Networking Basics]
-tags: [Networking,Networking Basics] # TAG names should always be lowercase
+tags: [networking, networking-basics, wifi, access-point, wireless]
+image: https://raw.githubusercontent.com/zared1/zared1.github.io/refs/heads/main/assets/Posts_img/Networking/7/812601_1.png
 ---
 
 ![](https://raw.githubusercontent.com/zared1/zared1.github.io/refs/heads/main/assets/Posts_img/Networking/7/812601_1.png)  

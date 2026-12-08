@@ -1,8 +1,17 @@
 ---
 title: TryHackMe - Anonymous
+description: "TryHackMe Anonymous walkthrough: anonymous FTP and SMB enumeration, overwrite a cron-run script for a reverse shell, then root via a SUID env binary."
 date: 2025-10-23 18:30:58 +01:00
 categories: [Cybersecurity,CTFs]
-tags: [Cybersecurity,CTFs] # TAG names should always be lowercase
+tags: [cybersecurity, ctfs, tryhackme, ctf, writeup, linux, ftp, smb, suid, reconnaissance, initial-access, privilege-escalation]
+platform: TryHackMe
+difficulty: Medium
+topics: [linux]
+attack:
+  - { id: T1078.001, name: "Default Accounts (anonymous FTP)" }
+  - { id: T1053.003, name: "Cron" }
+  - { id: T1059.004, name: "Unix Shell" }
+  - { id: T1548.001, name: "Setuid and Setgid" }
 ---
 
 This is a medium Linux box on TryHackMe.

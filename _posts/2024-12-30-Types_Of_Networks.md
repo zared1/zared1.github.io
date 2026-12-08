@@ -1,8 +1,10 @@
 ---
 title: Network Types
+description: "LAN vs WAN vs MAN explained: what each network type is, where it is used, and how they differ in size, speed and cost — with diagrams."
 date: 2024-12-30 15:47:58 +01:00
 categories: [Networking,Networking Basics]
-tags: [Networking,Networking Basics] # TAG names should always be lowercase
+tags: [networking, networking-basics, lan, wan, man]
+image: https://raw.githubusercontent.com/zared1/zared1.github.io/refs/heads/main/assets/Posts_img/Networking/2/Types%20of%20Network.png
 ---
 
 ![](https://raw.githubusercontent.com/zared1/zared1.github.io/refs/heads/main/assets/Posts_img/Networking/2/Types%20of%20Network.png)  
