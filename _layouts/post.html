@@ -5,7 +5,7 @@ layout: default
 {%- assign section = page.categories | last | default: 'posts' -%}
 <article class="wrap post" itemscope itemtype="https://schema.org/BlogPosting">
   <header class="post-head">
-    <nav class="crumbs mono" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">home</a><span>/</span><a href="{{ '/categories/' | append: section | slugify | append: '/' | relative_url }}">{{ section | downcase }}</a><span>/</span><span aria-current="page">{{ page.slug | downcase }}</span></nav>
+    <nav class="crumbs mono" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">home</a><span>/</span><a href="{% assign sec_slug = section | slugify %}{{ '/categories/' | append: sec_slug | append: '/' | relative_url }}">{{ section | downcase }}</a><span>/</span><span aria-current="page">{{ page.slug | downcase }}</span></nav>
     <h1 itemprop="headline">{{ page.title }}</h1>
     {%- if page.description %}<p class="lead" itemprop="description">{{ page.description }}</p>{% endif %}
     <div class="meta mono">
@@ -55,7 +55,7 @@ layout: default
 
       <div class="post-foot">
         {%- if page.tags.size > 0 %}
-        <div class="post-tags">{% for t in page.tags %}<a class="tag" href="{{ '/tags/' | append: t | slugify | append: '/' | relative_url }}">#{{ t }}</a>{% endfor %}</div>
+        <div class="post-tags">{% for t in page.tags %}{% assign t_slug = t | slugify %}<a class="tag" href="{{ '/tags/' | append: t_slug | append: '/' | relative_url }}">#{{ t }}</a>{% endfor %}</div>
         {%- endif %}
         {%- assign share = page.url | absolute_url | url_encode %}
         <div class="share">
