@@ -49,7 +49,7 @@ layout: default
 
     <div class="post-body">
       <div class="prose" id="prose" itemprop="articleBody">
-        {%- assign alt_attr = 'alt="' | append: page.title | escape | append: '"' -%}
+        {%- assign alt_title = page.title | escape -%}{%- assign alt_attr = 'alt="' | append: alt_title | append: '"' -%}
         {{ content | replace: '<img src=', '<img loading="lazy" decoding="async" src=' | replace: 'alt=""', alt_attr }}
       </div>
 

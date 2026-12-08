@@ -4,6 +4,7 @@ sitemap: false
 ---
 [
 {%- for p in site.posts %}
-  {"t":{{ p.title | jsonify }},"u":{{ p.url | relative_url | jsonify }},"d":{{ p.date | date: '%Y-%m-%d' | jsonify }},"c":{{ p.categories | last | jsonify }},"k":{{ p.tags | concat: p.cves | join: ' ' | jsonify }},"s":{{ p.description | jsonify }},"x":{{ p.content | strip_html | strip_newlines | truncatewords: 120 | jsonify }}}{% unless forloop.last %},{% endunless %}
+{%- assign kw = p.tags | join: ' ' %}{% if p.cves %}{% assign cv = p.cves | join: ' ' %}{% assign kw = kw | append: ' ' | append: cv %}{% endif %}
+  {"t":{{ p.title | jsonify }},"u":{{ p.url | relative_url | jsonify }},"d":{{ p.date | date: '%Y-%m-%d' | jsonify }},"c":{{ p.categories | last | jsonify }},"k":{{ kw | jsonify }},"s":{{ p.description | jsonify }},"x":{{ p.content | strip_html | strip_newlines | truncatewords: 120 | jsonify }}}{% unless forloop.last %},{% endunless %}
 {%- endfor %}
 ]
