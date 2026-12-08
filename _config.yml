@@ -45,6 +45,9 @@ permalink: /posts/:title/
 excerpt_separator: "\n\n\n"
 
 defaults:
+  - scope: { path: "" }
+    values:
+      image: /assets/img/og-default.png   # social preview when a page has no image of its own
   - scope: { path: "", type: posts }
     values:
       layout: post
