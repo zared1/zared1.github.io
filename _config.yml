@@ -41,7 +41,7 @@ webmaster_verifications:
   # bing: paste the Bing Webmaster Tools code here
 
 # ---------- Tools ----------
-ip_relay_url: ""   # Cloudflare Worker URL for /tools/ip-checker/ (see workers/ip-relay/README.md)
+ip_relay_url: "https://ip-relay.zakaryerid.workers.dev"   # Cloudflare Worker URL for /tools/ip-checker/ (see workers/ip-relay/README.md)
 
 # ---------- Content ----------
 permalink: /posts/:title/
