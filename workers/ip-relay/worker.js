@@ -16,12 +16,12 @@ const pick = (o, keys) => Object.fromEntries(keys.map(k => [k, o?.[k]]));
 // trim(): only the fields the page shows are passed on, never the raw upstream answer.
 const SOURCES = {
   abuseipdb: {
-    secret: 'ABUSEIPDB_KEY', header: 'Key', limiter: 'ABUSE_LIMIT',
+    secret: 'ABUSEIPDB_KEY', header: 'Key', perMinute: 60,
     url: ip => `https://api.abuseipdb.com/api/v2/check?ipAddress=${encodeURIComponent(ip)}&maxAgeInDays=90`,
     trim: b => ({ data: pick(b.data, ['abuseConfidenceScore', 'totalReports', 'numDistinctUsers', 'lastReportedAt', 'countryCode', 'isp', 'domain', 'usageType', 'isTor', 'isWhitelisted']) })
   },
   virustotal: {
-    secret: 'VIRUSTOTAL_KEY', header: 'x-apikey', limiter: 'VT_LIMIT',
+    secret: 'VIRUSTOTAL_KEY', header: 'x-apikey', perMinute: 5,
     url: ip => `https://www.virustotal.com/api/v3/ip_addresses/${encodeURIComponent(ip)}`,
     trim: b => {
       const a = b.data?.attributes;
@@ -29,6 +29,18 @@ const SOURCES = {
       return { data: { attributes: { ...pick(a, ['last_analysis_stats', 'as_owner', 'asn', 'network', 'country', 'reputation']), last_analysis_results: Object.fromEntries(flagged) } } };
     }
   }
+};
+
+// Best-effort limit per visitor and minute, kept in memory only
+const hits = new Map();
+const allowed = (key, max) => {
+  const now = Date.now();
+  if (hits.size > 5000) hits.clear();
+  const recent = (hits.get(key) || []).filter(t => now - t < 60000);
+  if (recent.length >= max) return false;
+  recent.push(now);
+  hits.set(key, recent);
+  return true;
 };
 
 export default {
@@ -56,9 +68,8 @@ export default {
     if (extra !== undefined || !isIp(ip)) return reply(400, { error: 'Bad IP' });
     if (!env[source.secret]) return reply(503, { error: 'Source not configured' });
 
-    // Per-visitor limit, so nobody can drain the quota in one burst (see wrangler.jsonc)
     const visitor = request.headers.get('CF-Connecting-IP') || 'unknown';
-    if (env[source.limiter] && !(await env[source.limiter].limit({ key: visitor })).success) return reply(429, { error: 'Too many lookups' });
+    if (!allowed(`${name}|${visitor}`, source.perMinute)) return reply(429, { error: 'Too many lookups' });
 
     try {
       const res = await fetch(source.url(ip), { headers: { [source.header]: env[source.secret], Accept: 'application/json' }, redirect: 'manual' });
