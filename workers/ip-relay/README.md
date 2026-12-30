@@ -1,10 +1,12 @@
 # IP Checker relay
 
-AbuseIPDB and VirusTotal block direct calls from web pages. This Cloudflare Worker passes them on. It holds no keys and stores nothing.
+Keeps the AbuseIPDB and VirusTotal keys private. The page calls this Cloudflare Worker, the Worker adds the key and returns only the result.
 
-1. Sign in at https://dash.cloudflare.com (the free plan is enough).
-2. Create a Worker named `ip-relay` from the "Hello World" starter and deploy it.
-3. Open **Edit code**, replace everything with `worker.js`, and deploy again.
-4. Copy the Worker URL (`https://ip-relay.<name>.workers.dev`) into `ip_relay_url` in `_config.yml`.
+**Never put a key in this repository. It is public.**
+
+1. In https://dash.cloudflare.com, open **Workers & Pages**, create an application and import this repository.
+2. Project name `ip-relay`, root directory `workers/ip-relay`, deploy command `npx wrangler deploy`.
+3. In the Worker's **Settings > Variables and Secrets**, add two entries of type **Secret**: `ABUSEIPDB_KEY` and `VIRUSTOTAL_KEY`.
+4. Put the Worker URL (`https://ip-relay.<name>.workers.dev`) in `ip_relay_url` in `_config.yml`.
 
 Opening the Worker URL directly shows "Forbidden". That is expected: it only answers https://zared1.github.io.

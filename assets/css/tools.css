@@ -40,21 +40,7 @@
 .ipc-src.is-on::before{background:var(--green);border-color:var(--green)}
 #ipc-src-abuse{margin-left:auto}
 
-.ipc-setup{margin-bottom:18px;padding:24px}
-.ipc-setup h2{font-size:19px;font-weight:600;margin-bottom:4px}
-.ipc-setup p,.ipc-setup small{color:var(--muted2);font-size:14px}
-.ipc-setup small{display:block;font-size:13px;margin-top:6px}
-.ipc-fields{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;margin:18px 0}
-.ipc-fields label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
-.ipc-fields input{width:100%;background:var(--bg);border:1px solid var(--line3);border-radius:8px;color:var(--text);padding:10px 12px;font:13.5px var(--mono)}
-.ipc-fields input:focus{border-color:var(--accent);outline:1px solid var(--accent)}
-.ipc-fields a{display:inline-block;margin-top:6px;font-size:13px;color:var(--accent-hi)}
-.ipc-fields small a{margin:0}
-.ipc-fields a:hover{text-decoration:underline}
 .ipc-wide{grid-column:1/-1}
-.ipc-check{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--soft)}
-.ipc-check input{accent-color:var(--accent);width:16px;height:16px;flex:none}
-.ipc-form-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .ipc-msg{border:1px solid var(--accent-line);background:var(--accent-bg);color:var(--text);border-radius:8px;padding:12px 16px;margin-bottom:18px;font-size:14.5px}
 
 .ipc-results{margin-top:34px}
@@ -92,7 +78,6 @@
 .ipc-detail dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px 24px;margin:0}
 .ipc-detail dt{font-size:12.5px;color:var(--muted2)}
 .ipc-detail dd{margin:2px 0 0;overflow-wrap:anywhere}
-.ipc-detail .ipc-wide{grid-column:1/-1}
 .ipc-ext{display:flex;flex-wrap:wrap;gap:18px;margin-top:16px}
 .ipc-ext a{color:var(--accent-hi);font-size:14px}.ipc-ext a:hover{text-decoration:underline}
 
@@ -106,7 +91,6 @@
   .ipc-bench,.ipc-notes{grid-template-columns:1fr}
   .ipc-found{border-left:0;border-top:1px solid var(--line3);height:auto;max-height:240px}
   .ipc textarea{min-height:200px}
-  .ipc-fields{grid-template-columns:1fr}
   #ipc-src-abuse{margin-left:0}
   .ipc-table thead{display:none}
   .ipc-table,.ipc-table tbody{display:block}

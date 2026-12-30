@@ -70,20 +70,18 @@
   const read = (store, k) => { try { return JSON.parse(store.getItem(k)); } catch { return null; } };
   const write = (store, k, v) => { try { store.setItem(k, JSON.stringify(v)); } catch { /* storage blocked or full */ } };
   const drop = (store, k) => { try { store.removeItem(k); } catch { /* storage blocked */ } };
-  const KEYS = 'ipc-keys', CACHE = 'ipc-cache', VT_LOG = 'ipc-vt-calls', DAY = 864e5;
+  const CACHE = 'ipc-cache', VT_LOG = 'ipc-vt-calls', DAY = 864e5;
 
-  let conf = read(sessionStorage, KEYS) || read(localStorage, KEYS) || {};
   let found = { pub: [], skipped: [] }, results = [], filter = 'all', run = null;
   const openRows = new Set();
-  const relay = () => (conf.relay || root.dataset.relay || '').replace(/\/+$/, '');
-  const ready = src => Boolean(relay() && conf[src]);
+  const relay = () => (root.dataset.relay || '').replace(/\/+$/, '');
+  const ready = () => Boolean(relay());
 
   const say = t => { $('msg').textContent = t || ''; $('msg').hidden = !t; };
-  const showSetup = on => { $('setup').hidden = !on; $('setup-btn').setAttribute('aria-expanded', on); };
   const paintSources = () => ['abuse', 'vt'].forEach(s => {
     const el = $('src-' + s), name = s === 'vt' ? 'VirusTotal' : 'AbuseIPDB';
-    el.classList.toggle('is-on', ready(s));
-    el.textContent = `${name} ${ready(s) ? 'ready' : 'not connected'}`;
+    el.classList.toggle('is-on', ready());
+    el.textContent = `${name} ${ready() ? 'ready' : 'not connected'}`;
   });
 
   const parse = () => {
@@ -98,7 +96,7 @@
   };
 
   // ---------- Lookups ----------
-  class Stop extends Error {}   // this source cannot continue (bad key, quota, relay down)
+  class Stop extends Error {}   // this source cannot continue (quota, relay down)
   const sleep = (ms, signal) => new Promise((ok, no) => {
     if (signal.aborted) return no(new DOMException('Stopped', 'AbortError'));
     const abort = () => { clearTimeout(t); no(new DOMException('Stopped', 'AbortError')); };
@@ -117,14 +115,14 @@
     let res;
     try {
       res = await fetch(`${relay()}/${src === 'vt' ? 'virustotal' : 'abuseipdb'}/${encodeURIComponent(ip)}`, {
-        headers: { 'X-Api-Key': conf[src] }, signal: AbortSignal.any ? AbortSignal.any([signal, AbortSignal.timeout(25000)]) : signal
+        signal: AbortSignal.any ? AbortSignal.any([signal, AbortSignal.timeout(25000)]) : signal
       });
     } catch (e) {
       if (signal.aborted) throw e;
       if (e.name === 'TimeoutError') throw new Error('Timed out');
       throw new Stop('Relay unreachable');
     }
-    if (res.status === 401 || res.status === 403) throw new Stop('Key or relay access refused');
+    if (res.status === 403 || res.status === 503) throw new Stop('Source unavailable');
     if (res.status === 429) { const e = new Stop('Quota reached'); e.quota = true; throw e; }
     if (!res.ok) throw new Error(`Error ${res.status}`);
     const body = await res.json().catch(() => null);
@@ -142,7 +140,7 @@
     };
   };
 
-  // VirusTotal free keys: 4 calls in any 60 s window. The log survives a reload.
+  // VirusTotal free tier: 4 calls in any 60 s window. The log survives a reload.
   const vtSlot = async signal => {
     for (;;) {
       const now = Date.now();
@@ -172,7 +170,7 @@
   };
 
   const runSource = async (src, workers, signal) => {
-    if (!ready(src)) { results.forEach(r => { r[src] = { state: 'off', note: 'Not connected' }; }); paint(); return; }
+    if (!ready()) { results.forEach(r => { r[src] = { state: 'off', note: 'Not connected' }; }); paint(); return; }
     const queue = [...results];
     let dead = null;
     const work = async () => {
@@ -194,10 +192,7 @@
   const start = async () => {
     if (run || !found.pub.length) return;
     say('');
-    if (!ready('abuse') && !ready('vt')) {
-      showSetup(true);
-      say('Connect at least one source to get verdicts. Until then, Details has a direct link to each IP on both sites.');
-    } else showSetup(false);
+    if (!ready()) say('Live lookups are not connected yet. Details has a direct link to each IP on both sites.');
     const ctl = new AbortController();
     run = { ctl, next: 0 };
     openRows.clear(); filter = 'all';
@@ -286,24 +281,6 @@
     $('text').value = 'Offense 4821  Multiple login failures followed by success\nsrc=185.220.101.1 dst=10.20.4.15 dstport=22 user=root events=214\nsrc=185.220.101.1 dst=10.20.4.18 dstport=22 user=admin events=96\nsrc=192.168.1.44 dst=8.8.8.8 dstport=53 proto=udp\nsrc=172.16.9.2 dst=1.1.1.1 dstport=443 proto=tcp\nIOC from report: 45[.]155[.]205[.]233';
     parse();
   });
-  $('setup-btn').addEventListener('click', () => { showSetup($('setup').hidden); if (!$('setup').hidden) $('key-abuse').focus(); });
-  $('setup').addEventListener('submit', e => {
-    e.preventDefault();
-    const url = $('relay').value.trim();
-    if (url && !/^https:\/\/|^http:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test(url)) { say('The relay URL must start with https://'); return; }
-    conf = { abuse: $('key-abuse').value.trim(), vt: $('key-vt').value.trim(), relay: url };
-    const keep = $('remember').checked;
-    drop(localStorage, KEYS); drop(sessionStorage, KEYS);
-    write(keep ? localStorage : sessionStorage, KEYS, conf);
-    paintSources();
-    if ((conf.abuse || conf.vt) && !relay()) say('Keys saved. Add the relay URL to start checking.');
-    else { showSetup(false); say(''); }
-  });
-  $('forget').addEventListener('click', () => {
-    [localStorage, sessionStorage].forEach(s => [KEYS, CACHE].forEach(k => drop(s, k)));
-    conf = {}; ['key-abuse', 'key-vt', 'relay'].forEach(i => { $(i).value = ''; });
-    paintSources(); say('Keys and cached results deleted from this browser.');
-  });
   $('filters').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; paint(); } });
   $('rows').addEventListener('click', e => {
     const c = e.target.closest('[data-copy]'), o = e.target.closest('[data-open]');
@@ -319,7 +296,6 @@
     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
 
-  $('key-abuse').value = conf.abuse || ''; $('key-vt').value = conf.vt || ''; $('relay').value = conf.relay || '';
-  if (root.dataset.relay && !conf.relay) $('relay').parentElement.hidden = true;   // built-in relay: nothing to fill in
+  [localStorage, sessionStorage].forEach(s => drop(s, 'ipc-keys'));   // left by the first version, which kept keys here
   paintSources(); parse();
 })();

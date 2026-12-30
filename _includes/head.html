@@ -1,4 +1,6 @@
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://raw.githubusercontent.com https://github.com; media-src 'self' https://raw.githubusercontent.com; connect-src 'self'{% if page.tool_js == 'ip-checker.js' and site.ip_relay_url != '' %} {{ site.ip_relay_url }}{% endif %}; frame-src https://www.youtube-nocookie.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0A0E15">
 <meta name="color-scheme" content="dark">

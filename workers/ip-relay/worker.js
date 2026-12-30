@@ -1,6 +1,6 @@
-// Cloudflare Worker: relay for https://zared1.github.io/tools/ip-checker/
-// AbuseIPDB and VirusTotal do not accept calls from web pages, so the page calls this instead.
-// It stores and logs nothing: the visitor's own API key is passed on with each lookup.
+// Cloudflare Worker: private relay for https://zared1.github.io/tools/ip-checker/
+// The API keys exist only here, as encrypted secrets (ABUSEIPDB_KEY, VIRUSTOTAL_KEY).
+// They are never sent to the browser, never logged and never written in this repository.
 // Only two read-only lookups are possible:  GET /abuseipdb/<ip>   GET /virustotal/<ip>
 
 const ALLOWED_ORIGINS = ['https://zared1.github.io'];
@@ -11,45 +11,60 @@ const isIp = s => {
   if (!/^[0-9a-f:]{3,39}$/i.test(s)) return false;
   try { new URL(`http://[${s}]/`); return true; } catch { return false; }
 };
+const pick = (o, keys) => Object.fromEntries(keys.map(k => [k, o?.[k]]));
+
+// trim(): only the fields the page shows are passed on, never the raw upstream answer.
+const SOURCES = {
+  abuseipdb: {
+    secret: 'ABUSEIPDB_KEY', header: 'Key', limiter: 'ABUSE_LIMIT',
+    url: ip => `https://api.abuseipdb.com/api/v2/check?ipAddress=${encodeURIComponent(ip)}&maxAgeInDays=90`,
+    trim: b => ({ data: pick(b.data, ['abuseConfidenceScore', 'totalReports', 'numDistinctUsers', 'lastReportedAt', 'countryCode', 'isp', 'domain', 'usageType', 'isTor', 'isWhitelisted']) })
+  },
+  virustotal: {
+    secret: 'VIRUSTOTAL_KEY', header: 'x-apikey', limiter: 'VT_LIMIT',
+    url: ip => `https://www.virustotal.com/api/v3/ip_addresses/${encodeURIComponent(ip)}`,
+    trim: b => {
+      const a = b.data?.attributes;
+      const flagged = Object.entries(a?.last_analysis_results || {}).filter(([, r]) => r.category === 'malicious').map(([n]) => [n, { category: 'malicious' }]);
+      return { data: { attributes: { ...pick(a, ['last_analysis_stats', 'as_owner', 'asn', 'network', 'country', 'reputation']), last_analysis_results: Object.fromEntries(flagged) } } };
+    }
+  }
+};
 
 export default {
-  async fetch(request) {
+  async fetch(request, env) {
     const origin = request.headers.get('Origin');
     if (!ALLOWED_ORIGINS.includes(origin)) return new Response('Forbidden', { status: 403 });
 
-    const cors = {
+    const headers = {
       'Access-Control-Allow-Origin': origin,
       'Access-Control-Allow-Methods': 'GET',
-      'Access-Control-Allow-Headers': 'X-Api-Key',
-      'Access-Control-Max-Age': '86400',
       'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff',
       'Vary': 'Origin'
     };
-    const fail = (status, error) => Response.json({ error }, { status, headers: cors });
+    const reply = (status, body) => Response.json(body, { status, headers });
 
-    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
-    if (request.method !== 'GET') return fail(405, 'GET only');
+    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
+    if (request.method !== 'GET') return reply(405, { error: 'GET only' });
 
-    const [, source, rawIp, extra] = new URL(request.url).pathname.split('/');
+    const [, name, rawIp, extra] = new URL(request.url).pathname.split('/');
+    const source = Object.hasOwn(SOURCES, name) ? SOURCES[name] : null;
+    if (!source) return reply(404, { error: 'Unknown source' });
     let ip;
-    try { ip = decodeURIComponent(rawIp || ''); } catch { return fail(400, 'Bad IP'); }
-    if (extra !== undefined || !isIp(ip)) return fail(400, 'Bad IP');
+    try { ip = decodeURIComponent(rawIp || ''); } catch { ip = ''; }
+    if (extra !== undefined || !isIp(ip)) return reply(400, { error: 'Bad IP' });
+    if (!env[source.secret]) return reply(503, { error: 'Source not configured' });
 
-    const key = request.headers.get('X-Api-Key');
-    if (!key) return fail(401, 'Missing API key');
-
-    let url, headers;
-    if (source === 'abuseipdb') {
-      url = `https://api.abuseipdb.com/api/v2/check?ipAddress=${encodeURIComponent(ip)}&maxAgeInDays=90`;
-      headers = { Key: key, Accept: 'application/json' };
-    } else if (source === 'virustotal') {
-      url = `https://www.virustotal.com/api/v3/ip_addresses/${encodeURIComponent(ip)}`;
-      headers = { 'x-apikey': key, Accept: 'application/json' };
-    } else return fail(404, 'Unknown source');
+    // Per-visitor limit, so nobody can drain the quota in one burst (see wrangler.jsonc)
+    const visitor = request.headers.get('CF-Connecting-IP') || 'unknown';
+    if (env[source.limiter] && !(await env[source.limiter].limit({ key: visitor })).success) return reply(429, { error: 'Too many lookups' });
 
     try {
-      const res = await fetch(url, { headers, redirect: 'manual' });
-      return new Response(res.body, { status: res.status >= 300 && res.status < 400 ? 502 : res.status, headers: { ...cors, 'Content-Type': 'application/json' } });
-    } catch { return fail(502, 'Source unreachable'); }
+      const res = await fetch(source.url(ip), { headers: { [source.header]: env[source.secret], Accept: 'application/json' }, redirect: 'manual' });
+      if (res.status === 429) return reply(429, { error: 'Quota reached' });
+      if (!res.ok) return reply(res.status === 401 || res.status === 403 ? 503 : 502, { error: 'Source refused the lookup' });
+      return reply(200, source.trim(await res.json()));
+    } catch { return reply(502, { error: 'Source unreachable' }); }
   }
 };
