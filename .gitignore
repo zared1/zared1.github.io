@@ -5,3 +5,11 @@ Gemfile.lock
 vendor/
 node_modules/
 .DS_Store
+
+# Local secrets and system files
+.DS_Store
+.env*
+.dev.vars*
+.wrangler/
+*.pem
+*.key
