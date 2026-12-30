@@ -265,6 +265,10 @@ kbd{font:11px var(--mono);border:1px solid var(--line3);border-radius:5px;paddin
 .site-footer a:hover{color:var(--accent)}
 
 /* responsive */
+@media (min-width:901px) and (max-width:1180px){
+  .search-label{display:none}.search-btn{min-width:0}
+  .header-inner{gap:16px}.nav{gap:0}.nav a{padding:7px 8px;font-size:13.5px;white-space:nowrap}
+}
 @media (max-width:1100px){
   .search-label{display:none}.search-btn{min-width:0}
   .layout{grid-template-columns:1fr}

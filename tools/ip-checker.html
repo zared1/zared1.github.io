@@ -1,0 +1,92 @@
+---
+layout: tool
+title: IP Checker
+permalink: /tools/ip-checker/
+description: Bulk IP reputation checker for SOC analysts. Paste QRadar logs or any text, extract the public IPs, and check them all on AbuseIPDB and VirusTotal.
+lead: Paste text from QRadar or any log. Every public IP gets checked on AbuseIPDB and VirusTotal in one go.
+tool_css: true
+tool_js: ip-checker.js
+---
+<div class="ipc" id="ipc" data-relay="{{ site.ip_relay_url }}">
+  <section class="ipc-bench" aria-label="Input">
+    <div class="ipc-input">
+      <div class="ipc-bar">
+        <label for="ipc-text">Raw text</label>
+        <span class="ipc-bar-actions">
+          <button type="button" class="ipc-link" id="ipc-sample">Load example</button>
+          <button type="button" class="ipc-link" id="ipc-clear">Clear</button>
+        </span>
+      </div>
+      <textarea id="ipc-text" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste an offense, an event list, a firewall log…"></textarea>
+    </div>
+    <div class="ipc-found">
+      <div class="ipc-bar"><span>Public IPs</span><b class="mono" id="ipc-count">0</b></div>
+      <ul class="ipc-ips mono" id="ipc-ips"></ul>
+      <p class="ipc-skipped" id="ipc-skipped"></p>
+    </div>
+  </section>
+
+  <div class="ipc-run">
+    <button type="button" class="btn btn-primary" id="ipc-go" disabled>Check IPs</button>
+    <button type="button" class="btn" id="ipc-stop" hidden>Stop</button>
+    <button type="button" class="btn" id="ipc-setup-btn" aria-expanded="false" aria-controls="ipc-setup">API keys</button>
+    <span class="ipc-src" id="ipc-src-abuse">AbuseIPDB</span>
+    <span class="ipc-src" id="ipc-src-vt">VirusTotal</span>
+  </div>
+
+  <form class="panel ipc-setup" id="ipc-setup" hidden autocomplete="off">
+    <h2>API keys</h2>
+    <p>Use your own free keys. They are saved in this browser and sent only with your lookups.</p>
+    <div class="ipc-fields">
+      <div><label for="ipc-key-abuse">AbuseIPDB key</label><input id="ipc-key-abuse" type="password" autocomplete="off" spellcheck="false"><a href="https://www.abuseipdb.com/account/api" target="_blank" rel="noopener">Get a key</a></div>
+      <div><label for="ipc-key-vt">VirusTotal key</label><input id="ipc-key-vt" type="password" autocomplete="off" spellcheck="false"><a href="https://www.virustotal.com/gui/my-apikey" target="_blank" rel="noopener">Get a key</a></div>
+      <div class="ipc-wide"><label for="ipc-relay">Relay URL</label><input id="ipc-relay" type="url" placeholder="https://ip-relay.your-name.workers.dev" autocomplete="off" spellcheck="false"><small>Both APIs refuse calls made directly from a web page, so lookups pass through a small relay. <a href="https://github.com/zared1/zared1.github.io/tree/main/workers/ip-relay" target="_blank" rel="noopener">See its code</a></small></div>
+    </div>
+    <label class="ipc-check"><input type="checkbox" id="ipc-remember" checked> Remember on this browser. Untick on a shared computer.</label>
+    <div class="ipc-form-actions">
+      <button type="submit" class="btn btn-primary">Save</button>
+      <button type="button" class="btn" id="ipc-forget">Delete keys and cached results</button>
+    </div>
+  </form>
+
+  <p class="ipc-msg" id="ipc-msg" role="status" hidden></p>
+
+  <section class="ipc-results" id="ipc-results" hidden aria-labelledby="ipc-res-title">
+    <div class="ipc-res-head">
+      <h2 id="ipc-res-title">Results</h2>
+      <div class="ipc-out">
+        <button type="button" class="chip" id="ipc-copy-bad">Copy malicious IPs</button>
+        <button type="button" class="chip" id="ipc-copy-report">Copy report</button>
+        <button type="button" class="chip" id="ipc-csv">Export CSV</button>
+      </div>
+    </div>
+    <div class="ipc-progress" id="ipc-progress"><span id="ipc-progress-bar"></span></div>
+    <p class="ipc-status mono" id="ipc-status"></p>
+    <div class="filters" id="ipc-filters" role="toolbar" aria-label="Filter results"></div>
+    <div class="ipc-table-wrap">
+      <table class="ipc-table">
+        <thead><tr><th scope="col">IP address</th><th scope="col">Verdict</th><th scope="col">AbuseIPDB</th><th scope="col">VirusTotal</th><th scope="col">Origin</th><th scope="col">Details</th></tr></thead>
+        <tbody id="ipc-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="ipc-notes" aria-label="How verdicts work">
+    <div><h2>How the verdict is set</h2>
+      <ul>
+        <li><b class="v v-bad">Malicious</b> AbuseIPDB score of 75% or more, or 5+ VirusTotal engines.</li>
+        <li><b class="v v-warn">Suspicious</b> AbuseIPDB score of 25% or more, or at least 1 engine.</li>
+        <li><b class="v v-ok">No threat found</b> both sources answered and neither crossed a limit.</li>
+        <li><b class="v v-na">Incomplete</b> a source did not answer, so the IP is not cleared.</li>
+      </ul>
+    </div>
+    <div><h2>Good to know</h2>
+      <ul>
+        <li>Your text stays in the browser. Only the public IPs are sent out.</li>
+        <li>Free VirusTotal keys allow 4 lookups a minute and 500 a day, so long lists take a few minutes. The highest AbuseIPDB scores go first.</li>
+        <li>VirusTotal’s free API is for non-commercial use. At work, use your company’s key.</li>
+        <li>Results are cached for 24 hours to save your quota.</li>
+      </ul>
+    </div>
+  </section>
+</div>
