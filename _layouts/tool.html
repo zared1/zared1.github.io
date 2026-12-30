@@ -1,0 +1,11 @@
+---
+layout: default
+---
+<div class="wrap tool-wrap">
+  <header class="tool-head">
+    <p class="crumbs mono"><a href="{{ '/' | relative_url }}">home</a><span>/</span>{% if page.url == '/tools/' %}<span>tools</span>{% else %}<a href="{{ '/tools/' | relative_url }}">tools</a><span>/</span><span>{{ page.title | downcase }}</span>{% endif %}</p>
+    <h1>{{ page.title }}</h1>
+    <p class="lead">{{ page.lead }}</p>
+  </header>
+  {{ content }}
+</div>

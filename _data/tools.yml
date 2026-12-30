@@ -1,0 +1,6 @@
+# One entry per tool on /tools/. Add a page in tools/<slug>.html, then list it here.
+- name: IP Checker
+  slug: ip-checker
+  kicker: Threat intel
+  summary: Paste raw text from QRadar or any log. It pulls out every public IP and checks them all on AbuseIPDB and VirusTotal at once.
+  keywords: ip reputation bulk abuseipdb virustotal qradar soc ioc extractor

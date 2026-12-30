@@ -40,6 +40,9 @@ webmaster_verifications:
   google: GLDFFIlE1KxmO4BRmSEJ1_xQRmezgvHs1m9MGBN-m-U
   # bing: paste the Bing Webmaster Tools code here
 
+# ---------- Tools ----------
+ip_relay_url: ""   # Cloudflare Worker URL for /tools/ip-checker/ (see workers/ip-relay/README.md)
+
 # ---------- Content ----------
 permalink: /posts/:title/
 excerpt_separator: "\n\n\n"
@@ -98,3 +101,4 @@ exclude:
   - node_modules
   - vendor
   - .github
+  - workers

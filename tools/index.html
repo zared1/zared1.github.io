@@ -1,0 +1,18 @@
+---
+layout: tool
+title: Tools
+permalink: /tools/
+description: Free browser tools for SOC analysts and security work by Zakarye Ridoine, starting with a bulk IP reputation checker for AbuseIPDB and VirusTotal.
+lead: Small tools I build to speed up security work.
+tool_css: true
+---
+<ul class="tool-list">
+  {%- for t in site.data.tools %}
+  <li><a class="tool-card" href="{{ '/tools/' | append: t.slug | append: '/' | relative_url }}">
+    <span class="kicker mono">{{ t.kicker }}</span>
+    <h2>{{ t.name }}</h2>
+    <p>{{ t.summary }}</p>
+    <span class="tool-open">Open tool →</span>
+  </a></li>
+  {%- endfor %}
+</ul>
