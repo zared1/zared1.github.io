@@ -1,0 +1,43 @@
+---
+layout: tool
+title: Payload Explainer
+permalink: /tools/payload-explainer/
+description: Paste a raw FortiGate or Palo Alto log and get a plain-English explanation, what to check next, and a dictionary of every field and value.
+lead: Paste a raw FortiGate or Palo Alto log. Read what happened in plain words, with every field explained.
+tool_css: true
+tool_data: firewall-dictionary.js
+tool_js: payload-explainer.js
+---
+<div class="ipc pe" id="pe">
+  <section class="pe-in" aria-label="Input">
+    <div class="ipc-bar">
+      <label for="pe-text">Raw payload</label>
+      <span class="ipc-bar-actions">
+        <button type="button" class="ipc-link" data-sample="forti">FortiGate example</button>
+        <button type="button" class="ipc-link" data-sample="palo">Palo Alto example</button>
+        <button type="button" class="ipc-link" id="pe-clear">Clear</button>
+      </span>
+    </div>
+    <textarea id="pe-text" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste one or more payloads, one per line…"></textarea>
+  </section>
+  <div class="ipc-run">
+    <button type="button" class="btn btn-primary" id="pe-go">Explain</button>
+    <span class="ipc-src pe-local">Runs in your browser. Nothing is sent.</span>
+  </div>
+  <p class="ipc-msg" id="pe-msg" role="status" hidden></p>
+  <div id="pe-out" class="pe-out" aria-live="polite"></div>
+
+  <section class="pe-dict" aria-labelledby="pe-dict-title">
+    <div class="ipc-res-head">
+      <h2 id="pe-dict-title">Dictionary</h2>
+      <div class="filters" role="toolbar" aria-label="Choose a vendor">
+        <button type="button" class="chip is-on" data-vendor="fortinet" aria-pressed="true">FortiGate</button>
+        <button type="button" class="chip" data-vendor="paloalto" aria-pressed="false">Palo Alto</button>
+      </div>
+    </div>
+    <input id="pe-search" class="pe-search" type="search" placeholder="Search a field or a value, for example server-rst" autocomplete="off" spellcheck="false" aria-label="Search the dictionary">
+    <p class="ipc-status mono" id="pe-dict-count"></p>
+    <dl class="pe-terms" id="pe-terms"></dl>
+    <button type="button" class="btn" id="pe-more" hidden>Show all fields</button>
+  </section>
+</div>
