@@ -11,9 +11,6 @@
 </main>
 {% include footer.html %}
 <script src="{{ '/assets/js/main.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
-{%- if page.tool_data %}
-<script src="{{ '/assets/js/tools/' | append: page.tool_data | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
-{%- endif %}
 {%- if page.tool_js %}
 <script src="{{ '/assets/js/tools/' | append: page.tool_js | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 {%- endif %}

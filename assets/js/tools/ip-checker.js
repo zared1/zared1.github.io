@@ -297,7 +297,5 @@
   });
 
   [localStorage, sessionStorage].forEach(s => drop(s, 'ipc-keys'));   // left by the first version, which kept keys here
-  const given = location.hash.match(/^#ips=([\w.:,]+)$/);
-  if (given) { $('text').value = given[1].split(',').join('\n'); history.replaceState(null, '', location.pathname); }
   paintSources(); parse();
 })();

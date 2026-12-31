@@ -4,8 +4,3 @@
   kicker: Threat intel
   summary: Paste raw text from QRadar or any log. It pulls out every public IP and checks them all on AbuseIPDB and VirusTotal at once.
   keywords: ip reputation bulk abuseipdb virustotal qradar soc ioc extractor
-- name: Payload Explainer
-  slug: payload-explainer
-  kicker: Log analysis
-  summary: Paste a raw FortiGate or Palo Alto log and read what happened in plain words, with every field and value explained.
-  keywords: fortigate fortinet palo alto pan-os log payload parser explainer dictionary qradar soc traffic threat utm
